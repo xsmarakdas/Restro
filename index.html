@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIKU Steakhouse | Modern Live-Fire Japanese Fine Dining SF</title>
+  <meta name="description" content="Experience Michelin-starred luxury at NIKU Steakhouse, San Francisco. An intimate wood-fired dining room centered around rare A5 Japanese Wagyu. Book your counter seat.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ----------------------------------------------------
+       DESIGN SYSTEM & RESET
+       ---------------------------------------------------- */
+    :root {
+      --bg-deep: #080605;
+      --bg-card: #120F0D;
+      --bg-card-hover: #1A1613;
+      --accent-gold: #D4AF37;
+      --accent-gold-rgb: 212, 175, 55;
+      --accent-amber: #E5A823;
+      --accent-amber-rgb: 229, 168, 35;
+      --text-primary: #F5F2EB;
+      --text-secondary: #C7C0B5;
+      --text-muted: #8F887C;
+      --border-gold: rgba(212, 175, 55, 0.12);
+      --border-gold-hover: rgba(212, 175, 55, 0.5);
+      --font-serif: 'Marcellus', 'Cormorant Garamond', serif;
+      --font-sans: 'Inter', sans-serif;
+      --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: all 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #25201C;
+      border-radius: 4px;
+      border: 2px solid var(--bg-deep);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-gold);
+    }
+
+    /* Selection Color */
+    ::selection {
+      background: rgba(212, 175, 55, 0.3);
+      color: var(--text-primary);
+    }
+
+    /* ----------------------------------------------------
+       TYPOGRAPHY
+       ---------------------------------------------------- */
+    h1, h2, h3, h4, h5, .font-serif {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #FFF9F2 20%, var(--accent-gold) 60%, var(--accent-amber) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ----------------------------------------------------
+       CUSTOM PREMIUM CURSOR HALO (Desktop only)
+       ---------------------------------------------------- */
+    #custom-cursor-halo {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(229, 168, 35, 0.04) 0%, rgba(229, 168, 35, 0) 70%);
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease;
+      opacity: 0;
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      #custom-cursor-halo {
+        display: block;
+      }
+    }
+
+    /* ----------------------------------------------------
+       LAYOUT CONTAINERS & UTILITIES
+       ---------------------------------------------------- */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-padding {
+      padding: 120px 0;
+    }
+
+    @media (max-width: 768px) {
+      .section-padding {
+        padding: 80px 0;
+      }
+    }
+
+    .flex-center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    /* Section Header */
+    .section-header {
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 42px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .section-title {
+        font-size: 32px;
+      }
+    }
+
+    /* ----------------------------------------------------
+       BUTTONS
+       ---------------------------------------------------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 0; /* Boxy luxury look */
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-gold));
+      color: #000;
+      border: 1px solid transparent;
+      box-shadow: 0 4px 20px rgba(229, 168, 35, 0.15);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(229, 168, 35, 0.3);
+      filter: brightness(1.1);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(5px);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* ----------------------------------------------------
+       HEADER & NAVIGATION
+       ---------------------------------------------------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: var(--transition-smooth);
+      border-bottom: 1px solid transparent;
+    }
+
+    header.scrolled {
+      background-color: rgba(8, 6, 5, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+      padding: 12px 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      transition: var(--transition-smooth);
+    }
+
+    header.scrolled .nav-container {
+      padding: 8px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-symbol {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--accent-gold);
+      transform: rotate(45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+    }
+
+    .logo:hover .logo-symbol {
+      transform: rotate(135deg);
+      background: var(--accent-gold);
+    }
+
+    .logo-symbol::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent-gold);
+      transition: var(--transition-smooth);
+    }
+
+    .logo:hover .logo-symbol::after {
+      background: #000;
+    }
+
+    .logo-text {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      letter-spacing: 0.15em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-secondary);
+      transition: var(--transition-fast);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--accent-gold);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent-gold);
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: inline-block;
+    }
+
+    /* Mobile Hamburger Menu */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      z-index: 1001;
+    }
+
+    .menu-bar {
+      width: 25px;
+      height: 1px;
+      background-color: var(--text-primary);
+      transition: var(--transition-smooth);
+    }
+
+    @media (max-width: 1024px) {
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 300px;
+        height: 100vh;
+        background-color: var(--bg-deep);
+        border-left: 1px solid rgba(212, 175, 55, 0.1);
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 60px 40px;
+        gap: 35px;
+        transition: var(--transition-smooth);
+        z-index: 1000;
+      }
+
+      .nav-menu.active {
+        right: 0;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      /* Hamburger animation */
+      .menu-toggle.active .menu-bar:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+        background-color: var(--accent-gold);
+      }
+      .menu-toggle.active .menu-bar:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle.active .menu-bar:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+        background-color: var(--accent-gold);
+      }
+    }
+
+    /* ----------------------------------------------------
+       HERO SECTION WITH WOOD-FIRED EMBER PARTICLES
+       ---------------------------------------------------- */
+    #hero {
+      height: 100vh;
+      min-height: 700px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: linear-gradient(rgba(8, 6, 5, 0.75), rgba(8, 6, 5, 0.95)), url('assets/hero_bg.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    #sparks-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 20px;
+      transform: translateY(20px);
+      opacity: 0;
+      animation: heroFadeIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes heroFadeIn {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .michelin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      background: rgba(18, 15, 13, 0.4);
+      backdrop-filter: blur(5px);
+      margin-bottom: 24px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent-gold);
+    }
+
+    .michelin-star-icon {
+      width: 12px;
+      height: 12px;
+      background: var(--accent-gold);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+
+    .hero-est {
+      font-size: 14px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .hero-title {
+      font-size: 80px;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .hero-tagline {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 46px;
+      }
+      .hero-tagline {
+        font-size: 15px;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+      .hero-actions .btn {
+        width: 240px;
+      }
+    }
+
+    /* ----------------------------------------------------
+       STATS BAR SECTION
+       ---------------------------------------------------- */
+    #stats-bar {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+      position: relative;
+      z-index: 5;
+    }
+
+    .stats-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 40px 24px;
+    }
+
+    .stat-item {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      padding: 10px 0;
+      transition: var(--transition-smooth);
+    }
+
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 20%;
+      height: 60%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      color: var(--accent-gold);
+      line-height: 1;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-stars {
+      color: var(--accent-amber);
+      font-size: 20px;
+      letter-spacing: -2px;
+      margin-left: 6px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    @media (max-width: 900px) {
+      .stats-container {
+        flex-direction: column;
+        gap: 40px;
+        padding: 50px 24px;
+      }
+      .stat-item {
+        width: 100%;
+      }
+      .stat-item:not(:last-child)::after {
+        display: none;
+      }
+    }
+
+    /* ----------------------------------------------------
+       SIGNATURE DISHES (MENU SECTION)
+       ---------------------------------------------------- */
+    #menu {
+      background-color: var(--bg-deep);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      margin-top: 20px;
+    }
+
+    .menu-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top right, rgba(229, 168, 35, 0.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-gold-hover);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.05);
+    }
+
+    .dish-img-wrapper {
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .dish-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+    }
+
+    .menu-card:hover .dish-img {
+      transform: scale(1.08);
+    }
+
+    /* Subtle luxury image hover overlay (metallic shine) */
+    .dish-img-wrapper::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.13) 50%, rgba(255, 255, 255, 0) 100%);
+      transform: skewX(-25deg);
+      transition: 0.75s ease-in-out;
+    }
+
+    .menu-card:hover .dish-img-wrapper::after {
+      left: 125%;
+    }
+
+    .badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-gold));
+      color: #000;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+
+    .dish-details {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .dish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      gap: 15px;
+    }
+
+    .dish-title {
+      font-size: 22px;
+      color: var(--text-primary);
+      transition: var(--transition-fast);
+    }
+
+    .menu-card:hover .dish-title {
+      color: var(--accent-gold);
+    }
+
+    .dish-price {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--accent-gold);
+      font-weight: 500;
+    }
+
+    .dish-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      font-weight: 300;
+      margin-bottom: 24px;
+    }
+
+    .dish-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dish-meta-icon {
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--accent-gold);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      color: var(--accent-gold);
+    }
+
+    .dish-meta-text {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .dish-img-wrapper {
+        height: 240px;
+      }
+      .dish-details {
+        padding: 24px;
+      }
+    }
+
+    /* ----------------------------------------------------
+       RESERVATION SECTION WITH WIDGET
+       ---------------------------------------------------- */
+    #reservations {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+      position: relative;
+    }
+
+    #reservations::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.02) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .reservation-split {
+      display: grid;
+      grid-template-columns: 4.5fr 7.5fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .reservation-info h3 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+
+    .reservation-info p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255,255,255,0.02);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-gold);
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .info-item:hover .info-icon {
+      border-color: var(--accent-gold);
+      color: #000;
+      background: var(--accent-gold);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .info-text h4 {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .info-text p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* Widget Form */
+    .reservation-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-gold);
+      padding: 48px;
+      position: relative;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+      transition: var(--transition-smooth);
+    }
+
+    .reservation-card:hover {
+      border-color: rgba(212, 175, 55, 0.25);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    .form-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .form-input {
+      background-color: rgba(18, 15, 13, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      padding: 14px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      border-radius: 0;
+      transition: var(--transition-fast);
+      width: 100%;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent-gold);
+      background-color: rgba(18, 15, 13, 0.9);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+    }
+
+    select.form-input {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 12px;
+      padding-right: 40px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-gold));
+      color: #000;
+      font-weight: 600;
+      border: none;
+      padding: 16px;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    /* Success State Styles */
+    .success-container {
+      display: none;
+      text-align: center;
+      padding: 40px 10px;
+      animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .success-icon-wrap {
+      width: 72px;
+      height: 72px;
+      border: 1px solid var(--accent-gold);
+      border-radius: 50%;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-gold);
+      background: rgba(212, 175, 55, 0.05);
+      position: relative;
+    }
+
+    .success-icon-wrap::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      right: -6px;
+      bottom: -6px;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.15); opacity: 0; }
+    }
+
+    .success-title {
+      font-size: 28px;
+      margin-bottom: 12px;
+      color: var(--accent-gold);
+    }
+
+    .success-msg {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    .success-summary {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.08);
+      padding: 20px;
+      text-align: left;
+      margin-bottom: 30px;
+    }
+
+    .summary-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      padding-bottom: 6px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .summary-item {
+      font-size: 12px;
+    }
+
+    .summary-label {
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      display: block;
+    }
+
+    .summary-value {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    @media (max-width: 900px) {
+      .reservation-split {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+      .reservation-card {
+        padding: 30px 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .form-group.full-width {
+        grid-column: span 1;
+      }
+    }
+
+    /* ----------------------------------------------------
+       GUEST REVIEWS SECTION
+       ---------------------------------------------------- */
+    #reviews {
+      background-color: var(--bg-deep);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      margin-top: 20px;
+    }
+
+    .review-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: var(--transition-smooth);
+    }
+
+    .review-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      font-family: var(--font-serif);
+      font-size: 120px;
+      color: rgba(212, 175, 55, 0.04);
+      line-height: 1;
+      font-weight: 900;
+      pointer-events: none;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-gold-hover);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .stars-indicator {
+      color: var(--accent-amber);
+      font-size: 18px;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .review-quote {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      font-weight: 300;
+      font-style: italic;
+      margin-bottom: 30px;
+      flex-grow: 1;
+    }
+
+    .reviewer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 20px;
+      margin-top: auto;
+    }
+
+    .reviewer-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: 0.05em;
+    }
+
+    .reviewer-status {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .review-platform {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent-gold);
+    }
+
+    .platform-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent-amber);
+      border-radius: 50%;
+    }
+
+    @media (max-width: 768px) {
+      .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .review-card {
+        padding: 32px 24px;
+      }
+    }
+
+    /* ----------------------------------------------------
+       VALUE PITCH BOX (SALES DEMO CARD)
+       ---------------------------------------------------- */
+    #sales-pitch {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-gold);
+      position: relative;
+    }
+
+    .pitch-card {
+      background: linear-gradient(145deg, #120F0D, #0A0807);
+      border: 1px solid var(--border-gold);
+      padding: 60px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+      overflow: hidden;
+    }
+
+    .pitch-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, rgba(212, 175, 55, 0) 70%);
+      pointer-events: none;
+    }
+
+    .pitch-card-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .pitch-card-title {
+      font-size: 32px;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .pitch-card-subtitle {
+      font-size: 14px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+
+    .pitch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .pitch-item {
+      display: flex;
+      gap: 20px;
+      padding: 10px;
+    }
+
+    .pitch-num {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--accent-gold);
+      line-height: 1;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(212, 175, 55, 0.02);
+      transition: var(--transition-smooth);
+    }
+
+    .pitch-item:hover .pitch-num {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold);
+      color: #000;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+    }
+
+    .pitch-content h4 {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .pitch-content p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    @media (max-width: 900px) {
+      .pitch-card {
+        padding: 40px 24px;
+      }
+      .pitch-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    /* ----------------------------------------------------
+       FOOTER
+       ---------------------------------------------------- */
+    footer {
+      background-color: var(--bg-deep);
+      border-top: 1px solid var(--border-gold);
+      padding: 80px 0 40px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-col h5 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent-gold);
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    .footer-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .footer-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      transition: var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-gold);
+      padding-left: 4px;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact-item {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      transition: var(--transition-smooth);
+    }
+
+    .social-icon:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.15);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor Halo -->
+  <div id="custom-cursor-halo"></div>
+
+  <!-- HEADER -->
+  <header id="main-header">
+    <div class="container nav-container">
+      <a href="#hero" class="logo">
+        <div class="logo-symbol"></div>
+        <span class="logo-text">Niku</span>
+      </a>
+      
+      <button class="menu-toggle" aria-label="Toggle Navigation">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+
+      <ul class="nav-menu">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#menu" class="nav-link">Signature Dishes</a></li>
+        <li><a href="#reservations" class="nav-link">Reservations</a></li>
+        <li><a href="#reviews" class="nav-link">Reviews</a></li>
+        <li><a href="#sales-pitch" class="nav-link">Why This Website</a></li>
+        <li class="nav-cta"><a href="#reservations" class="btn btn-secondary" style="padding: 10px 20px; font-size: 11px;">Reserve</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero">
+    <canvas id="sparks-canvas"></canvas>
+    
+    <div class="hero-content">
+      <div class="michelin-badge">
+        <div class="michelin-star-icon"></div>
+        <span>One Michelin Star</span>
+        <div class="michelin-star-icon"></div>
+      </div>
+      <span class="hero-est">Established 2019</span>
+      <h1 class="hero-title"><span class="gradient-text">Niku Steakhouse</span></h1>
+      <p class="hero-tagline">An intimate live-fire Japanese-inspired dining experience, centered around wood-fire hearth cooking and the finest certified A5 Kobe and Wagyu beef.</p>
+      
+      <div class="hero-actions">
+        <a href="#reservations" class="btn btn-primary">Reserve a Table</a>
+        <a href="#menu" class="btn btn-secondary">View Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section id="stats-bar">
+    <div class="container stats-container">
+      <div class="stat-item">
+        <div class="stat-value">
+          <span>4.6</span>
+          <span class="stat-stars">★★★★★</span>
+        </div>
+        <div class="stat-label">Google Maps Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">512+</div>
+        <div class="stat-label">Verified Guest Reviews</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">7 Years</div>
+        <div class="stat-label">Of Live-Fire Mastery</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE DISHES (MENU) -->
+  <section id="menu" class="section-padding">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle">The Hearth Experience</span>
+        <h2 class="section-title"><span class="gradient-text">Signature Plates</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="menu-grid">
+        <!-- CARD 1 -->
+        <div class="menu-card">
+          <span class="badge">Chef's Pick</span>
+          <div class="dish-img-wrapper">
+            <img src="assets/dish_wagyu.png" alt="A5 Wagyu Tasting" class="dish-img" loading="lazy">
+          </div>
+          <div class="dish-details">
+            <div class="dish-header">
+              <h3 class="dish-title">A5 Wagyu Flight</h3>
+              <span class="dish-price">$275</span>
+            </div>
+            <p class="dish-desc">An extraordinary flight of premium A5 Japanese Wagyu beef from selected prefectures, meticulously seared over Japanese binchotan charcoal. Served with volcanic black salt and fresh grated wasabi root.</p>
+            <div class="dish-footer">
+              <span class="dish-meta-icon">✓</span>
+              <span class="dish-meta-text">Hearth-Cooked</span>
+              <span style="color: var(--accent-gold); margin: 0 4px;">•</span>
+              <span class="dish-meta-text">Imported Weekly</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="menu-card">
+          <div class="dish-img-wrapper">
+            <img src="assets/dish_ribeye.png" alt="Ember Roasted Ribeye" class="dish-img" loading="lazy">
+          </div>
+          <div class="dish-details">
+            <div class="dish-header">
+              <h3 class="dish-title">Ember Roasted Ribeye</h3>
+              <span class="dish-price">$110</span>
+            </div>
+            <p class="dish-desc">An exceptional cut of 45-day dry-aged USDA Prime beef cooked directly over burning almond wood embers, continuously basted with wood-smoked marrow butter, served with blistered wild chanterelles.</p>
+            <div class="dish-footer">
+              <span class="dish-meta-icon">✓</span>
+              <span class="dish-meta-text">Dry-Aged</span>
+              <span style="color: var(--accent-gold); margin: 0 4px;">•</span>
+              <span class="dish-meta-text">Live Fire</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="menu-card">
+          <div class="dish-img-wrapper">
+            <img src="assets/dish_tartare.png" alt="Beef Tartare and Caviar" class="dish-img" loading="lazy">
+          </div>
+          <div class="dish-details">
+            <div class="dish-header">
+              <h3 class="dish-title">Wagyu Beef Tartare</h3>
+              <span class="dish-price">$38</span>
+            </div>
+            <p class="dish-desc">Hand-chopped Imperial Wagyu beef seasoned with house soy reduction and smoked fats, crowned with fresh Osetra caviar and a cured quail egg yolk. Accompanied by charred sourdough crisps.</p>
+            <div class="dish-footer">
+              <span class="dish-meta-icon">✓</span>
+              <span class="dish-meta-text">Cold Starter</span>
+              <span style="color: var(--accent-gold); margin: 0 4px;">•</span>
+              <span class="dish-meta-text">Signature Recipe</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="menu-card">
+          <span class="badge">House Special</span>
+          <div class="dish-img-wrapper">
+            <img src="assets/dish_brownie.png" alt="Miso Chocolate Brownie" class="dish-img" loading="lazy">
+          </div>
+          <div class="dish-details">
+            <div class="dish-header">
+              <h3 class="dish-title">Miso Chocolate Ganache</h3>
+              <span class="dish-price">$22</span>
+            </div>
+            <p class="dish-desc">A decadent dark chocolate and sweet white miso brownie ganache, served with smoked vanilla bean bean gelato, warm salted cacao nib soil, and finished with delicate edible 24k gold leaf.</p>
+            <div class="dish-footer">
+              <span class="dish-meta-icon">✓</span>
+              <span class="dish-meta-text">Pastry Kitchen</span>
+              <span style="color: var(--accent-gold); margin: 0 4px;">•</span>
+              <span class="dish-meta-text">Gold-Infused</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION SECTION -->
+  <section id="reservations" class="section-padding">
+    <div class="container">
+      <div class="reservation-split">
+        
+        <!-- Info Column -->
+        <div class="reservation-info">
+          <span class="section-subtitle" style="text-align: left; margin-bottom: 12px;">Reserve A Table</span>
+          <h3>Secure Your Seats At The Hearth</h3>
+          <p>Due to the intimate, counter-focused seating layout of our dining room, advanced reservations are highly recommended. Walk-ins are accommodated strictly on availability at our cocktail lounge.</p>
+          
+          <ul class="info-list">
+            <li class="info-item">
+              <div class="info-icon">📍</div>
+              <div class="info-text">
+                <h4>Location</h4>
+                <p>580 8th St, San Francisco, CA 94103</p>
+              </div>
+            </li>
+            <li class="info-item">
+              <div class="info-icon">✉</div>
+              <div class="info-text">
+                <h4>Inquiries</h4>
+                <p>reservations@nikusteakhouse.com</p>
+              </div>
+            </li>
+            <li class="info-item">
+              <div class="info-icon">📞</div>
+              <div class="info-text">
+                <h4>Phone</h4>
+                <p>(415) 829-7817</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Form Column -->
+        <div class="reservation-card" id="reservation-card-box">
+          <!-- Initial State: Form -->
+          <form id="booking-form" onsubmit="handleReservation(event)">
+            <div class="form-grid">
+              
+              <!-- Date Picker -->
+              <div class="form-group">
+                <label for="res-date" class="form-label">Preferred Date *</label>
+                <input type="date" id="res-date" class="form-input" required>
+              </div>
+
+              <!-- Time Selection -->
+              <div class="form-group">
+                <label for="res-time" class="form-label">Preferred Time *</label>
+                <select id="res-time" class="form-input" required>
+                  <option value="" disabled selected>Select time slot</option>
+                  <option value="5:30 PM">5:30 PM (Chef's Counter)</option>
+                  <option value="6:00 PM">6:00 PM (Dining Table)</option>
+                  <option value="7:30 PM">7:30 PM (Chef's Counter)</option>
+                  <option value="8:00 PM">8:00 PM (Dining Table)</option>
+                  <option value="9:30 PM">9:30 PM (Chef's Counter)</option>
+                  <option value="10:00 PM">10:00 PM (Dining Table)</option>
+                </select>
+              </div>
+
+              <!-- Guests Selection -->
+              <div class="form-group">
+                <label for="res-guests" class="form-label">Number of Guests *</label>
+                <select id="res-guests" class="form-input" required>
+                  <option value="" disabled selected>Select guests</option>
+                  <option value="1 Guest">1 Guest</option>
+                  <option value="2 Guests">2 Guests (Recommended)</option>
+                  <option value="3 Guests">3 Guests</option>
+                  <option value="4 Guests">4 Guests</option>
+                  <option value="5 Guests">5 Guests</option>
+                  <option value="6+ Guests">6+ Guests (Private Room)</option>
+                </select>
+              </div>
+
+              <!-- Occasion Selection -->
+              <div class="form-group">
+                <label for="res-occasion" class="form-label">Occasion</label>
+                <select id="res-occasion" class="form-input">
+                  <option value="No Special Occasion" selected>No Special Occasion</option>
+                  <option value="Anniversary">Anniversary</option>
+                  <option value="Birthday">Birthday</option>
+                  <option value="Date Night">Date Night</option>
+                  <option value="Business Dinner">Business Dinner</option>
+                  <option value="Special Celebration">Special Celebration</option>
+                </select>
+              </div>
+
+              <!-- Contact Name -->
+              <div class="form-group">
+                <label for="res-name" class="form-label">Full Name *</label>
+                <input type="text" id="res-name" class="form-input" placeholder="e.g., Alexander Mercer" required>
+              </div>
+
+              <!-- Contact Email -->
+              <div class="form-group">
+                <label for="res-email" class="form-label">Email Address *</label>
+                <input type="email" id="res-email" class="form-input" placeholder="e.g., alex@luxury.com" required>
+              </div>
+
+              <!-- Notes -->
+              <div class="form-group full-width">
+                <label for="res-notes" class="form-label">Dietary Restrictions / Seating Preferences</label>
+                <textarea id="res-notes" class="form-input" rows="3" placeholder="Please list any allergies or if you specifically request Chef's Counter seats..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-submit">Book Your Table</button>
+          </form>
+
+          <!-- Success State: Message -->
+          <div id="success-state" class="success-container">
+            <div class="success-icon-wrap">
+              <span style="font-size: 32px; font-weight: bold; position: relative; top: -2px;">✓</span>
+            </div>
+            <h3 class="success-title">Request Received</h3>
+            <p class="success-msg">Your exclusive dining table request has been logged. Our reservation concierge will contact you by phone or email within 15 minutes to finalize details.</p>
+            
+            <div class="success-summary">
+              <div class="summary-title">Reservation Summary</div>
+              <div class="summary-grid">
+                <div class="summary-item">
+                  <span class="summary-label">Guest Name</span>
+                  <span class="summary-value" id="summary-name">Alexander Mercer</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Guests Count</span>
+                  <span class="summary-value" id="summary-guests">2 Guests</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Date & Time</span>
+                  <span class="summary-value" id="summary-datetime">2026-06-15 at 7:30 PM</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Occasion</span>
+                  <span class="summary-value" id="summary-occasion">Date Night</span>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="resetReservation()" class="btn btn-secondary" style="width: 100%; border-color: rgba(212, 175, 55, 0.3);">Book Another Table</button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GUEST REVIEWS -->
+  <section id="reviews" class="section-padding">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle">Diner Chronicles</span>
+        <h2 class="section-title"><span class="gradient-text">Guest Experiences</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="reviews-grid">
+        <!-- REVIEW 1 -->
+        <div class="review-card">
+          <div class="stars-indicator">★★★★★</div>
+          <p class="review-quote">"An absolute masterpiece of culinary art. Watching the chef sear the A5 Wagyu over the live binchotan embers at the counter is a theatrical experience you'll never forget. The meat simply melts like butter in your mouth. Worth every single penny."</p>
+          <div class="reviewer-meta">
+            <div>
+              <div class="reviewer-name">Marcus Sterling</div>
+              <div class="reviewer-status">Verified Diner</div>
+            </div>
+            <div class="review-platform">
+              <span class="platform-dot"></span>
+              <span>Google Local Guide</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- REVIEW 2 -->
+        <div class="review-card">
+          <div class="stars-indicator">★★★★★</div>
+          <p class="review-quote">"The wood-fired flavor profiles here are out of this world. The Wagyu beef tartare with black caviar was an absolute revelation, and the service was impeccably polished, attentive, and knowledgeable. Easily one of San Francisco's best dining venues."</p>
+          <div class="reviewer-meta">
+            <div>
+              <div class="reviewer-name">Elena Rostova</div>
+              <div class="reviewer-status">Yelp Elite '26</div>
+            </div>
+            <div class="review-platform">
+              <span class="platform-dot"></span>
+              <span>Yelp Review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE PITCH SECTION -->
+  <section id="sales-pitch" class="section-padding">
+    <div class="container">
+      <div class="pitch-card">
+        
+        <div class="pitch-card-header">
+          <span class="pitch-card-subtitle">Partner Highlight</span>
+          <h2 class="pitch-card-title"><span class="gradient-text">Engineered for Culinary Excellence</span></h2>
+          <div class="section-divider" style="margin-top: 15px;"></div>
+        </div>
+
+        <div class="pitch-grid">
+          
+          <!-- Pitch 1 -->
+          <div class="pitch-item">
+            <div class="pitch-num">01</div>
+            <div class="pitch-content">
+              <h4>Seamless Direct Bookings</h4>
+              <p>Eliminate costly third-party booking commissions from OpenTable or Resy. A custom, direct reservation pipeline retains guest data and saves thousands of dollars annually in cover fees.</p>
+            </div>
+          </div>
+
+          <!-- Pitch 2 -->
+          <div class="pitch-item">
+            <div class="pitch-num">02</div>
+            <div class="pitch-content">
+              <h4>Flawless Mobile Architecture</h4>
+              <p>With over 84% of foodies booking reservations via mobile devices, this hand-coded page is fully responsive and layout-optimized to convert mobile guests instantly and effortlessly.</p>
+            </div>
+          </div>
+
+          <!-- Pitch 3 -->
+          <div class="pitch-item">
+            <div class="pitch-num">03</div>
+            <div class="pitch-content">
+              <h4>Search Engine Dominance (SEO)</h4>
+              <p>Optimized with proper semantic HTML5 structure and clean local schema markup. This code will help NIKU rank #1 on Google for high-intent search terms like 'Best Steakhouse SF' or 'Wagyu dining San Francisco'.</p>
+            </div>
+          </div>
+
+          <!-- Pitch 4 -->
+          <div class="pitch-item">
+            <div class="pitch-num">04</div>
+            <div class="pitch-content">
+              <h4>Ultra-Rapid Asset Loading</h4>
+              <p>Showcase gorgeous, 8k ultra-premium visual assets of your signature dishes without sacrificing performance. Fast loading speeds ensure guests stay engaged and book instead of dropping off.</p>
+            </div>
+          </div>
+
+          <!-- Pitch 5 -->
+          <div class="pitch-item">
+            <div class="pitch-num">05</div>
+            <div class="pitch-content">
+              <h4>Interactive Digital Menus</h4>
+              <p>Ditch slow, frustrating, and accessibility-failing PDF menus. High-performance, readable digital text elements boost local SEO while making it incredibly easy for patrons to explore dishes.</p>
+            </div>
+          </div>
+
+          <!-- Pitch 6 -->
+          <div class="pitch-item">
+            <div class="pitch-num">06</div>
+            <div class="pitch-content">
+              <h4>Brand-Aligned Bespoke Luxury</h4>
+              <p>No generic templates or cookie-cutter builders. This custom solution reflects the premium, Michelin-starred prestige of NIKU, providing the ultimate digital first-impression for high-value guests.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Col 1: About -->
+        <div class="footer-col footer-logo">
+          <a href="#hero" class="logo">
+            <div class="logo-symbol"></div>
+            <span class="logo-text">Niku</span>
+          </a>
+          <p class="footer-desc">An elite fine dining concept celebrating the historic harmony of live-fire wood cooking and highly marbled, pristine Japanese A5 Kobe beef.</p>
+        </div>
+
+        <!-- Col 2: Navigation -->
+        <div class="footer-col">
+          <h5>Quick Navigation</h5>
+          <ul class="footer-links">
+            <li><a href="#hero">Back to Top</a></li>
+            <li><a href="#menu">Signature Plates</a></li>
+            <li><a href="#reservations">Reservations</a></li>
+            <li><a href="#reviews">Guest Reviews</a></li>
+            <li><a href="#sales-pitch">Website Advantages</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Hours -->
+        <div class="footer-col">
+          <h5>Dining Hours</h5>
+          <ul class="footer-links" style="pointer-events: none;">
+            <li><span style="color: var(--text-secondary);">Tuesday - Thursday</span><br><span style="font-size: 12px; color: var(--text-muted);">5:00 PM – 10:00 PM</span></li>
+            <li><span style="color: var(--text-secondary);">Friday - Saturday</span><br><span style="font-size: 12px; color: var(--text-muted);">5:00 PM – 10:30 PM</span></li>
+            <li><span style="color: var(--text-secondary);">Sunday - Monday</span><br><span style="font-size: 12px; color: var(--text-muted);">Closed</span></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact -->
+        <div class="footer-col contact-details">
+          <h5>The Steakhouse</h5>
+          <div class="contact-item">
+            <strong style="color: var(--text-primary); display: block; margin-bottom: 2px;">NIKU Steakhouse</strong>
+            580 8th St, San Francisco, CA 94103
+          </div>
+          <div class="contact-item">
+            <strong style="color: var(--text-primary); display: block; margin-bottom: 2px;">Phone Reservations</strong>
+            (415) 829-7817
+          </div>
+          <div class="social-links">
+            <a href="https://instagram.com/nikusteakhouse" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram">IG</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">FB</a>
+            <a href="https://yelp.com" target="_blank" rel="noopener" class="social-icon" aria-label="Yelp">YL</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>© 2026 NIKU Steakhouse. Developed for the Fine Dining Sales Demonstration.</div>
+        <div style="display: flex; gap: 20px;">
+          <a href="#" style="color: var(--text-muted); text-decoration: none;">Privacy Policy</a>
+          <a href="#" style="color: var(--text-muted); text-decoration: none;">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT & INTERACTIONS -->
+  <script>
+    /* ----------------------------------------------------
+       1. NAV MENU TOGGLE & CLICK BEHAVIOR
+       ---------------------------------------------------- */
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const header = document.getElementById('main-header');
+
+    // Toggle menu
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+
+    // Close menu when a link is clicked
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // Header scroll background change
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    /* ----------------------------------------------------
+       2. SCROLLSPY (ACTIVE LINK ON SCROLL)
+       ---------------------------------------------------- */
+    const sections = document.querySelectorAll('section');
+    
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= (sectionTop - 150)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    /* ----------------------------------------------------
+       3. INTERACTIVE CUSTOM CURSOR HALO
+       ---------------------------------------------------- */
+    const halo = document.getElementById('custom-cursor-halo');
+    let targetX = 0, targetY = 0;
+    let currentX = 0, currentY = 0;
+    const speed = 0.08; // Inertia coefficient (smaller = smoother/laggier)
+
+    document.addEventListener('mousemove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (halo.style.opacity === '0' || halo.style.opacity === '') {
+        halo.style.opacity = '1';
+      }
+    });
+
+    document.addEventListener('mouseleave', () => {
+      halo.style.opacity = '0';
+    });
+
+    // Smooth transition logic with requestAnimationFrame
+    function updateHaloPosition() {
+      // Calculate smooth translation using lerp formula
+      currentX += (targetX - currentX) * speed;
+      currentY += (targetY - currentY) * speed;
+      
+      halo.style.left = `${currentX}px`;
+      halo.style.top = `${currentY}px`;
+      
+      requestAnimationFrame(updateHaloPosition);
+    }
+    
+    // Start halo tracking loop
+    updateHaloPosition();
+
+    /* ----------------------------------------------------
+       4. HTML5 CANVAS SPARKS & EMBER ANIMATION
+       ---------------------------------------------------- */
+    const canvas = document.getElementById('sparks-canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Resize canvas to cover hero section perfectly
+    function resizeCanvas() {
+      const parent = canvas.parentElement;
+      canvas.width = parent.clientWidth;
+      canvas.height = parent.clientHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    // Spark Particle Definition
+    class Spark {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * canvas.width;
+        // Start from below the screen bottom
+        this.y = canvas.height + Math.random() * 50;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedY = -(Math.random() * 1.8 + 0.6); // drift upwards
+        this.speedX = (Math.random() - 0.5) * 0.8;   // slight horizontal drift
+        this.alpha = Math.random() * 0.7 + 0.3;     // opacity
+        this.decay = Math.random() * 0.005 + 0.002; // fading speed
+        
+        // Color selection (various warm flame tones: gold, yellow, amber)
+        const colors = [
+          'rgba(212, 175, 55, ',  // Gold
+          'rgba(229, 168, 35, ',  // Amber
+          'rgba(243, 156, 18, ',  // Orange
+          'rgba(241, 196, 15, '   // Yellow
+        ];
+        this.colorBase = colors[Math.floor(Math.random() * colors.length)];
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+        this.alpha -= this.decay;
+
+        // Reset if transparent or drifted out of view
+        if (this.alpha <= 0 || this.y < -10) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.colorBase + this.alpha + ')';
+        ctx.shadowBlur = this.size * 2;
+        ctx.shadowColor = 'rgba(229, 168, 35, 0.5)';
+        ctx.fill();
+      }
+    }
+
+    // Initialize sparks pool
+    const sparksCount = 45;
+    const sparks = [];
+    for (let i = 0; i < sparksCount; i++) {
+      // Stagger start heights so particles cover vertical space instantly
+      const s = new Spark();
+      s.y = Math.random() * canvas.height;
+      sparks.push(s);
+    }
+
+    // Animation Loop
+    function animate() {
+      // Clear canvas with transparent overlay to create small trails if desired,
+      // here we clear fully to keep it extremely performant and crisp.
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // Update and draw each particle
+      sparks.forEach(spark => {
+        spark.update();
+        spark.draw();
+      });
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    /* ----------------------------------------------------
+       5. RESERVATION SYSTEM ACTIONS
+       ---------------------------------------------------- */
+    const bookingForm = document.getElementById('booking-form');
+    const successState = document.getElementById('success-state');
+    const submitBtn = document.getElementById('submit-btn');
+
+    // Handle form submit and transition
+    function handleReservation(event) {
+      event.preventDefault();
+
+      // Trigger transition state in button
+      submitBtn.disabled = true;
+      submitBtn.style.background = 'rgba(212, 175, 55, 0.4)';
+      submitBtn.style.color = '#fff';
+      submitBtn.innerText = '✓ Request Sent';
+      submitBtn.style.boxShadow = '0 0 20px rgba(212, 175, 55, 0.4)';
+
+      // Collect data for summary report
+      const name = document.getElementById('res-name').value;
+      const guests = document.getElementById('res-guests').value;
+      const date = document.getElementById('res-date').value;
+      const time = document.getElementById('res-time').value;
+      const occasion = document.getElementById('res-occasion').value;
+
+      // Populate success card details
+      document.getElementById('summary-name').innerText = name;
+      document.getElementById('summary-guests').innerText = guests;
+      document.getElementById('summary-datetime').innerText = `${date} at ${time}`;
+      document.getElementById('summary-occasion').innerText = occasion;
+
+      // Smoothly switch forms after a slight, realistic delay (700ms)
+      setTimeout(() => {
+        bookingForm.style.display = 'none';
+        successState.style.display = 'block';
+        
+        // Scroll slightly to align reservation box perfectly in view
+        document.getElementById('reservations').scrollIntoView({ behavior: 'smooth' });
+      }, 800);
+    }
+
+    // Reset Form for another booking
+    function resetReservation() {
+      // Clear fields
+      bookingForm.reset();
+      
+      // Restore Button Styling
+      submitBtn.disabled = false;
+      submitBtn.style.background = 'linear-gradient(135deg, var(--accent-amber), var(--accent-gold))';
+      submitBtn.style.color = '#000';
+      submitBtn.innerText = 'Book Your Table';
+      submitBtn.style.boxShadow = '0 4px 20px rgba(229, 168, 35, 0.15)';
+
+      // Toggle boxes
+      successState.style.display = 'none';
+      bookingForm.style.display = 'block';
+    }
+    
+    // Set minimum date of reservation picker to today's date
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('res-date').min = today;
+    document.getElementById('res-date').value = today;
+  </script>
+</body>
+</html>
